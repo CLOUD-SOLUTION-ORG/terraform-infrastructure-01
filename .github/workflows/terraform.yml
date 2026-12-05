@@ -271,24 +271,28 @@ jobs:
 #   "destroy" ticked (Actions → terraform deployment → Run workflow).
 #   plan-apply and test are skipped on that run. Comment it out again afterwards.
 #---------------------------------------------------------------------------
-  destroy:
-    name: terraform destroy
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
   
-      - uses: hashicorp/setup-terraform@v4
-        with:
-          terraform_version: ${{ env.TF_VERSION }}
-          terraform_wrapper: false
-  
-      - uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: ${{ secrets.AWS_OIDC_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
-  
-      - name: terraform init
-        run: terraform init
-  
-      - name: terraform destroy
-        run: terraform destroy -auto-approve
+destroy:
+  name: terraform destroy
+  runs-on: ubuntu-latest
+
+  steps:
+    - uses: actions/checkout@v7
+
+    - uses: hashicorp/setup-terraform@v4
+      with:
+        terraform_version: ${{ env.TF_VERSION }}
+        terraform_wrapper: false
+
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Terraform Init
+      run: terraform init
+
+    - name: Terraform Destroy
+      run: terraform destroy -auto-approve
