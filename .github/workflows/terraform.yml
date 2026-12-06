@@ -264,7 +264,7 @@ jobs:
             --from-literal=LLM_API_KEY="$LLM_API_KEY" \
             --dry-run=client -o yaml | kubectl apply -f -
 
-destroy:
+# destroy:
   name: terraform destroy
   runs-on: ubuntu-latest
 
