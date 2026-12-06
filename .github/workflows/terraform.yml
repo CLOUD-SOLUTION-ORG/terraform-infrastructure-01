@@ -23,7 +23,7 @@ env:
 jobs:
 
   #-------------------------------------------------------------------------
-  PHASE 1: TERRAFORM INITIALIZATION AND VALIDATION
+  #PHASE 1: TERRAFORM INITIALIZATION AND VALIDATION
   #---------------------------------------------------------------------------
 
   init:
