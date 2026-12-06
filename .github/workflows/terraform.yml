@@ -249,20 +249,20 @@ jobs:
       # PHASE 7: APPLICATION SECRETS
       # -----------------------------------------------------------------------
 
-      - name: Create application secrets
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-        run: |
-          if [ -z "$LLM_API_KEY" ]; then
-            echo "LLM_API_KEY GitHub Secret is missing."
-            exit 1
-          fi
+      # - name: Create application secrets
+      #   env:
+      #     LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      #   run: |
+      #     if [ -z "$LLM_API_KEY" ]; then
+      #       echo "LLM_API_KEY GitHub Secret is missing."
+      #       exit 1
+      #     fi
 
-          bash create-secret.sh
+      #     bash create-secret.sh
 
-          kubectl -n ai-assistant create secret generic ai-secrets \
-            --from-literal=LLM_API_KEY="$LLM_API_KEY" \
-            --dry-run=client -o yaml | kubectl apply -f -
+      #     kubectl -n ai-assistant create secret generic ai-secrets \
+      #       --from-literal=LLM_API_KEY="$LLM_API_KEY" \
+      #       --dry-run=client -o yaml | kubectl apply -f -
 
   # ----------------------------------------------------------------------------
   # DESTROY — commented out on purpose. To tear everything down, an admin
