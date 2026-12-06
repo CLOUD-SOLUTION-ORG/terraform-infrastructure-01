@@ -1,9 +1,10 @@
-
+```yaml
 name: terraform deployment
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 # Only read access is required because AWS authentication uses IAM access keys.
 permissions:
@@ -20,7 +21,7 @@ env:
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
 
-  jobs:
+jobs:
 
   # ---------------------------------------------------------------------------
   # PHASE 1: TERRAFORM INITIALIZATION AND VALIDATION
@@ -263,12 +264,14 @@ env:
   #         kubectl -n ai-assistant create secret generic ai-secrets \
   #           --from-literal=LLM_API_KEY="$LLM_API_KEY" \
   #           --dry-run=client -o yaml | kubectl apply -f -
-#----------------------------------------------------------------------------
-# DESTROY — commented out on purpose. To tear everything down, an admin
+
+  #----------------------------------------------------------------------------
+  # DESTROY — commented out on purpose. To tear everything down, an admin
   # uncomments this job, pushes, then runs the workflow manually with
   # "destroy" ticked (Actions → terraform deployment → Run workflow).
   # plan-apply and test are skipped on that run. Comment it out again afterwards.
   # ---------------------------------------------------------------------------
+
   destroy:
     name: terraform destroy
     runs-on: ubuntu-latest
@@ -293,3 +296,4 @@ env:
 
       - name: Terraform Destroy
         run: terraform destroy -auto-approve
+```
