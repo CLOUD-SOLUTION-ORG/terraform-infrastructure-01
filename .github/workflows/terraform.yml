@@ -20,7 +20,7 @@ env:
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
 
-jobs:
+  jobs:
 
   # ---------------------------------------------------------------------------
   # PHASE 1: TERRAFORM INITIALIZATION AND VALIDATION
@@ -269,27 +269,27 @@ jobs:
   # "destroy" ticked (Actions → terraform deployment → Run workflow).
   # plan-apply and test are skipped on that run. Comment it out again afterwards.
   # ---------------------------------------------------------------------------
-destroy:
-  name: terraform destroy
-  runs-on: ubuntu-latest
+  destroy:
+    name: terraform destroy
+    runs-on: ubuntu-latest
 
-  steps:
-    - uses: actions/checkout@v7
+    steps:
+      - uses: actions/checkout@v7
 
-    - uses: hashicorp/setup-terraform@v4
-      with:
-        terraform_version: ${{ env.TF_VERSION }}
-        terraform_wrapper: false
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
 
-    - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@v6
-      with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: ${{ env.AWS_REGION }}
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
 
-    - name: Terraform Init
-      run: terraform init
+      - name: Terraform Init
+        run: terraform init
 
-    - name: Terraform Destroy
-      run: terraform destroy -auto-approve
+      - name: Terraform Destroy
+        run: terraform destroy -auto-approve
